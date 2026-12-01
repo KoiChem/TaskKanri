@@ -39,7 +39,8 @@ export function mobileDayBackground(date,state){
  const policy=getDateSchedulePolicy(date,state),profile=policy.profile,weekday=new Date(date+'T00:00:00Z').getUTCDay();
  if(profile.startsWith('noclass'))return 'bg-no-class';
  if(['exam','mock-exam'].includes(profile))return 'bg-exam';
- if(['short','short-am','morning'].includes(profile))return 'bg-short';
+ if(profile==='morning')return 'bg-morning';
+ if(['short','short-am'].includes(profile))return 'bg-short';
  if(getHolidayName(date,state)||weekday===0)return 'bg-sun-hol';
  if(weekday===6)return 'bg-sat';
  return policy.isFixedOffActive?'bg-fixed-off':'';

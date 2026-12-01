@@ -133,7 +133,8 @@ body.week-view #toast{bottom:calc(120px + env(safe-area-inset-bottom))}
 .date-button.bg-sat,.date-list-label.bg-sat{--day-fill:#edf6ff}
 .date-button.bg-fixed-off,.date-list-label.bg-fixed-off{--day-fill:#f5f8fb}
 .date-button.bg-no-class,.date-list-label.bg-no-class{--day-fill:#edffed}
-.date-button.bg-short,.date-list-label.bg-short{--day-fill:#ffffea}
+.date-button.bg-short,.date-list-label.bg-short,.date-button.bg-morning,.date-list-label.bg-morning{--day-fill:#ffffea}
+.date-button.bg-morning::before,.date-list-label.bg-morning::before{clip-path:polygon(0 100%,100% 0,100% 100%)}
 .date-button.bg-exam,.date-list-label.bg-exam{--day-fill:#f6edff}
 .date-button.no-agenda,.date-button.no-agenda[aria-pressed=true]{font-size:8px;color:#a9b2bf}
 .date-button[aria-pressed=true]::after,.date-list-row[aria-pressed=true] .date-list-label::after{content:'';position:absolute;width:calc(100% - 4px);height:40px;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;background:

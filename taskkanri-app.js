@@ -142,7 +142,8 @@ function getDayBgClass(dateId) {
   const profile = policy.profile;
   if (profile.startsWith('noclass')) return 'bg-no-class';
   if (profile === 'exam' || profile === 'mock-exam') return 'bg-exam';
-  if (['short', 'short-am', 'morning'].includes(profile)) return 'bg-short';
+  if (profile === 'morning') return 'bg-morning';
+  if (['short', 'short-am'].includes(profile)) return 'bg-short';
   if (holidayName(dateId) || date.getDay() === 0) return 'bg-sun-hol';
   if (date.getDay() === 6) return 'bg-sat';
   if (policy.isFixedOffActive) return 'bg-fixed-off';
@@ -1399,6 +1400,7 @@ function renderCountGrid() {
     const eventText = stripHtml(appState.configEvents[dateId] || (isEffectiveHoliday(dateId, appState) ? holidayName(dateId) : '')); const eventCell = el('td', eventText); eventCell.className = 'count-grid-event'; if (eventText) { setSafeTitle(eventCell, eventText); eventCell.setAttribute('aria-label', eventText); } row.appendChild(eventCell);
     periodSlots.forEach(slot => {
       const cell = el('td');
+      if (row.className === 'bg-morning' && ['５限', '６限', '７限'].includes(slot)) cell.className = 'count-grid-afternoon';
       previewCountData.forEach((group, groupIndex) => group.hits.forEach((hit, hitIndex) => {
         if (hit.dateId !== dateId || hit.slot !== slot) return;
         const wrapper = el('div'); const checkbox = el('input'); checkbox.type = 'checkbox'; checkbox.checked = hit.checked; checkbox.disabled = hit.excluded || hit.trashed; checkbox.addEventListener('change', () => togglePreviewCheck(groupIndex, hitIndex, checkbox.checked));

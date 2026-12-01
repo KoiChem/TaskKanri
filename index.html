@@ -31,7 +31,8 @@
   .bg-fixed-off { background-color: #f1f5f9; }
   .bg-no-class { background-color: var(--bg-noclass); } 
   .bg-exam { background-color: var(--bg-exam); } 
-  .bg-short { background-color: var(--bg-short); } 
+  .bg-short, .bg-morning { background-color: var(--bg-short); }
+  .date-item.bg-morning { background-color: #fffff5; }
   
   .date-wrapper { flex: 1; display: flex; align-items: center; overflow: hidden; cursor: pointer; padding: 2px 0; }
   .date-wrapper:hover { background: #ebf8ff; mix-blend-mode: multiply; }
@@ -231,6 +232,7 @@
   .count-grid-table th:first-child, .count-grid-table td:first-child { border-left:1px solid #e2e8f0; }
   .count-grid-table thead tr:first-child th { border-top:1px solid #e2e8f0; }
   .count-grid-table thead th { position:sticky; top:0; z-index:2; background:#edf2f7; }
+  .count-grid-table .count-grid-afternoon { background-color:#fff; }
   .count-grid-event { overflow:hidden; text-overflow:clip; white-space:nowrap; }
 
   /* --- 日付一括設定カレンダー --- */
@@ -266,7 +268,7 @@
   .calendar-date-cell { border:0; border-right:1px solid #f1f5f9; border-bottom:1px solid #f1f5f9; background:#fff; color:var(--text); cursor:pointer; padding:0; text-align:center; font:inherit; font-size:12px; line-height:1; position:relative; overflow:hidden; }
   .calendar-date-cell.bg-sat { background-color:#e6f2ff; }
   .calendar-date-cell.bg-sun-hol { background-color:#ffe6e6; }
-  .calendar-date-cell.bg-short { background-color:var(--bg-short); }
+  .calendar-date-cell.bg-short, .calendar-date-cell.bg-morning { background-color:var(--bg-short); }
   .calendar-date-cell.bg-exam { background-color:var(--bg-exam); }
   .calendar-date-cell.bg-no-class { background-color:var(--bg-noclass); }
   .calendar-date-cell:hover { filter:brightness(.96); outline:2px solid #90cdf4; outline-offset:-2px; z-index:1; }

@@ -45,7 +45,7 @@ test('calendar uses visible schedule contents, not hidden periods or common task
 test('calendar backgrounds match desktop profile precedence',()=>{
  const state=defaultState();const id='2026-10-17';
  assert.equal(mobile.mobileDayBackground(id,state),'bg-sat');
- for(const [profile,expected] of [['short','bg-short'],['exam','bg-exam'],['noclass-show','bg-no-class']]){state.dayProfiles[id]=profile;assert.equal(mobile.mobileDayBackground(id,state),expected)}
+ for(const [profile,expected] of [['short','bg-short'],['short-am','bg-short'],['morning','bg-morning'],['exam','bg-exam'],['noclass-show','bg-no-class']]){state.dayProfiles[id]=profile;assert.equal(mobile.mobileDayBackground(id,state),expected)}
  assert.equal(mobile.mobileDayBackground('2026-10-18',state),'bg-sun-hol');
  state.instructionDayConfig[3]=false;assert.equal(mobile.mobileDayBackground('2026-10-14',state),'bg-fixed-off');
 });
